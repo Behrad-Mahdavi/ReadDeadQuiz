@@ -1,0 +1,227 @@
+{
+  "universe": "red-dead",
+  "version": "1.0.0",
+  "vector_order": ["O", "C", "E", "A", "N", "HH"],
+  "characters": [
+    {
+      "slug": "arthur-morgan",
+      "name_en": "Arthur Morgan",
+      "name_fa": "آرتور مورگان",
+      "mbti": "ISFP",
+      "enneagram": "6w5 (sp/so)",
+      "vector": { "O": 6, "C": 7, "E": 4, "A": 5, "N": 6, "HH": 6 },
+      "tie_breakers": { "fi_over_ti": 0.75, "hostility_vs_anxiety": -0.1 },
+      "dark_triad_risk": "none",
+      "habit_focus": "مرزگذاری قاطع با مراجع قدرت سمی و ثبت روزانه ارزش‌های شخصی"
+    },
+    {
+      "slug": "dutch-van-der-linde",
+      "name_en": "Dutch van der Linde",
+      "name_fa": "داچ ون در لیند",
+      "mbti": "ENFJ",
+      "enneagram": "3w2 (so/sx)",
+      "vector": { "O": 8, "C": 4, "E": 8, "A": 2, "N": 8, "HH": 2 },
+      "tie_breakers": { "fi_over_ti": 0.2, "hostility_vs_anxiety": 0.55 },
+      "dark_triad_risk": "high",
+      "habit_focus": "تست واقعیت پیش از تصمیم، پذیرش نقد بدون دفاع و کاهش نمایش‌گری"
+    },
+    {
+      "slug": "john-marston",
+      "name_en": "John Marston",
+      "name_fa": "جان مارستون",
+      "mbti": "ISTP",
+      "enneagram": "6w5 (sp/sx)",
+      "vector": { "O": 4, "C": 7, "E": 4, "A": 4, "N": 6, "HH": 6 },
+      "tie_breakers": { "fi_over_ti": -0.75, "hostility_vs_anxiety": 0.25 },
+      "dark_triad_risk": "none",
+      "habit_focus": "مکث ۱۰ ثانیه‌ای پیش از واکنش تکانشی و تمرین بیان صریح عواطف"
+    },
+    {
+      "slug": "hosea-matthews",
+      "name_en": "Hosea Matthews",
+      "name_fa": "هوزیا متیوز",
+      "mbti": "INFJ",
+      "enneagram": "9w1 (so/sp)",
+      "vector": { "O": 8, "C": 8, "E": 5, "A": 7, "N": 4, "HH": 4 },
+      "tie_breakers": { "fi_over_ti": 0.15, "hostility_vs_anxiety": -0.6 },
+      "dark_triad_risk": "none",
+      "habit_focus": "تبدیل هشدارهای ملایم به اقدام قاطع و پرهیز از مماشات با خطاهای کلان"
+    },
+    {
+      "slug": "micah-bell",
+      "name_en": "Micah Bell",
+      "name_fa": "مایکا بل",
+      "mbti": "ESTP",
+      "enneagram": "8w7 (sp/sx)",
+      "vector": { "O": 3, "C": 3, "E": 7, "A": 1, "N": 5, "HH": 1 },
+      "tie_breakers": { "fi_over_ti": -0.85, "hostility_vs_anxiety": 0.95 },
+      "dark_triad_risk": "high",
+      "habit_focus": "تمرین خویشتن‌داری، محاسبه پیامد بلندمدت و ساختن اعتماد غیرمعامله‌ای"
+    },
+    {
+      "slug": "sadie-adler",
+      "name_en": "Sadie Adler",
+      "name_fa": "سیدی ادلر",
+      "mbti": "ESFP",
+      "enneagram": "8w7 (sx/sp)",
+      "vector": { "O": 5, "C": 7, "E": 7, "A": 3, "N": 7, "HH": 7 },
+      "tie_breakers": { "fi_over_ti": 0.55, "hostility_vs_anxiety": 0.7 },
+      "dark_triad_risk": "none",
+      "habit_focus": "کانالیزه کردن خشم به اهداف سازنده و ایجاد فضای امن برای التیام سوگ"
+    },
+    {
+      "slug": "charles-smith",
+      "name_en": "Charles Smith",
+      "name_fa": "چارلز اسمیت",
+      "mbti": "ISFP",
+      "enneagram": "9w8 (sp/so)",
+      "vector": { "O": 6, "C": 8, "E": 3, "A": 7, "N": 3, "HH": 9 },
+      "tie_breakers": { "fi_over_ti": 0.7, "hostility_vs_anxiety": -0.2 },
+      "dark_triad_risk": "none",
+      "habit_focus": "تداوم روتین‌های آرامش‌محور و برعهده گرفتن نقش مربیگری در جمع"
+    },
+    {
+      "slug": "javier-escuella",
+      "name_en": "Javier Escuella",
+      "name_fa": "خاویر اسکوئلا",
+      "mbti": "ESFP",
+      "enneagram": "6w7 (so/sx)",
+      "vector": { "O": 7, "C": 5, "E": 7, "A": 5, "N": 6, "HH": 5 },
+      "tie_breakers": { "fi_over_ti": 0.5, "hostility_vs_anxiety": -0.35 },
+      "dark_triad_risk": "none",
+      "habit_focus": "تفکیک وفاداری شخصی از چشم‌بستن روی حقیقت و تقویت استقلال فکری"
+    },
+    {
+      "slug": "bill-williamson",
+      "name_en": "Bill Williamson",
+      "name_fa": "بیل ویلیامسون",
+      "mbti": "ESTP",
+      "enneagram": "6w7 (sx/sp)",
+      "vector": { "O": 2, "C": 4, "E": 6, "A": 2, "N": 8, "HH": 3 },
+      "tie_breakers": { "fi_over_ti": -0.4, "hostility_vs_anxiety": 0.45 },
+      "dark_triad_risk": "moderate",
+      "habit_focus": "پذیرش اشتباه بدون واکنش دفاعی و جایگزینی یادگیری با قلدری جبرانی"
+    },
+    {
+      "slug": "uncle",
+      "name_en": "Uncle",
+      "name_fa": "عمو",
+      "mbti": "ENTP",
+      "enneagram": "7w6 (sp/so)",
+      "vector": { "O": 7, "C": 2, "E": 8, "A": 6, "N": 4, "HH": 5 },
+      "tie_breakers": { "fi_over_ti": -0.5, "hostility_vs_anxiety": -0.2 },
+      "dark_triad_risk": "none",
+      "habit_focus": "اجرای یک تعهد عملی کوچک ۱۵ دقیقه‌ای در روز پیش از تفریح"
+    },
+    {
+      "slug": "lenny-summers",
+      "name_en": "Lenny Summers",
+      "name_fa": "لنی سامرز",
+      "mbti": "INFJ",
+      "enneagram": "6w5 (so/sp)",
+      "vector": { "O": 8, "C": 8, "E": 5, "A": 7, "N": 4, "HH": 8 },
+      "tie_breakers": { "fi_over_ti": 0.1, "hostility_vs_anxiety": -0.5 },
+      "dark_triad_risk": "none",
+      "habit_focus": "ساختن مسیر رشد مستقل و تبدیل کنجکاوی فکری به مهارت تخصصی"
+    },
+    {
+      "slug": "abigail-roberts",
+      "name_en": "Abigail Roberts",
+      "name_fa": "ابیگیل رابرتس",
+      "mbti": "ESFJ",
+      "enneagram": "6w7 (sp/sx)",
+      "vector": { "O": 4, "C": 7, "E": 6, "A": 6, "N": 7, "HH": 7 },
+      "tie_breakers": { "fi_over_ti": 0.45, "hostility_vs_anxiety": -0.45 },
+      "dark_triad_risk": "none",
+      "habit_focus": "مدیریت اضطراب پیش‌بینی‌گر و تفکیک مراقبت از کنترل‌گری"
+    },
+    {
+      "slug": "sean-macguire",
+      "name_en": "Sean MacGuire",
+      "name_fa": "شان مک‌گوایر",
+      "mbti": "ESTP",
+      "enneagram": "7w8 (sx/so)",
+      "vector": { "O": 5, "C": 2, "E": 9, "A": 5, "N": 4, "HH": 4 },
+      "tie_breakers": { "fi_over_ti": -0.35, "hostility_vs_anxiety": 0.35 },
+      "dark_triad_risk": "none",
+      "habit_focus": "سنجش ریسک پیش از اقدام و تثبیت یک مهارت عمیق به‌جای لاف‌زنی"
+    },
+    {
+      "slug": "susan-grimshaw",
+      "name_en": "Susan Grimshaw",
+      "name_fa": "سوزان گریمشا",
+      "mbti": "ESTJ",
+      "enneagram": "1w2 (so/sp)",
+      "vector": { "O": 3, "C": 9, "E": 7, "A": 4, "N": 6, "HH": 6 },
+      "tie_breakers": { "fi_over_ti": -0.3, "hostility_vs_anxiety": 0.4 },
+      "dark_triad_risk": "none",
+      "habit_focus": "افزایش انعطاف‌پذیری در قضاوت و تفویض اختیار بدون سخت‌گیری تنبیهی"
+    },
+    {
+      "slug": "mary-beth-gaskill",
+      "name_en": "Mary-Beth Gaskill",
+      "name_fa": "مری-بث گاسکیل",
+      "mbti": "INFP",
+      "enneagram": "9w1 (sx/so)",
+      "vector": { "O": 9, "C": 6, "E": 4, "A": 8, "N": 4, "HH": 6 },
+      "tie_breakers": { "fi_over_ti": 0.85, "hostility_vs_anxiety": -0.65 },
+      "dark_triad_risk": "none",
+      "habit_focus": "تبدیل خیال‌پردازی روزانه به خروجی خلاقانه ملموس و تمرین قاطعیت"
+    },
+    {
+      "slug": "karen-jones",
+      "name_en": "Karen Jones",
+      "name_fa": "کارن جونز",
+      "mbti": "ESFP",
+      "enneagram": "7w8 (sx/sp)",
+      "vector": { "O": 6, "C": 4, "E": 8, "A": 4, "N": 8, "HH": 4 },
+      "tie_breakers": { "fi_over_ti": 0.4, "hostility_vs_anxiety": 0.15 },
+      "dark_triad_risk": "none",
+      "habit_focus": "جایگزینی عادت‌های تسکین لحظه‌ای با گفت‌وگوی سالم و روتین تثبیت خلق"
+    },
+    {
+      "slug": "edgar-ross",
+      "name_en": "Edgar Ross",
+      "name_fa": "ادگار راس",
+      "mbti": "ENTJ",
+      "enneagram": "3w4 (so/sp)",
+      "vector": { "O": 4, "C": 9, "E": 6, "A": 1, "N": 4, "HH": 1 },
+      "tie_breakers": { "fi_over_ti": -0.8, "hostility_vs_anxiety": 0.5 },
+      "dark_triad_risk": "high",
+      "habit_focus": "رعایت انصاف بدون ناظر و تعریف موفقیت فراتر از پرستیژ و قدرت"
+    },
+    {
+      "slug": "landon-ricketts",
+      "name_en": "Landon Ricketts",
+      "name_fa": "لاندون ریکتس",
+      "mbti": "ISTP",
+      "enneagram": "8w9 (sp/so)",
+      "vector": { "O": 6, "C": 7, "E": 5, "A": 6, "N": 2, "HH": 8 },
+      "tie_breakers": { "fi_over_ti": -0.65, "hostility_vs_anxiety": 0.1 },
+      "dark_triad_risk": "none",
+      "habit_focus": "انتقال تجربه به نسل جدید و حفظ تعادل میان استقلال و پیوند اجتماعی"
+    },
+    {
+      "slug": "jack-marston",
+      "name_en": "Jack Marston",
+      "name_fa": "جک مارستون",
+      "mbti": "INFP",
+      "enneagram": "4w5 (sx/sp)",
+      "vector": { "O": 8, "C": 6, "E": 3, "A": 5, "N": 8, "HH": 7 },
+      "tie_breakers": { "fi_over_ti": 0.9, "hostility_vs_anxiety": -0.3 },
+      "dark_triad_risk": "none",
+      "habit_focus": "ساختن هویت مستقل از انتظارات گذشته و نوشتن روزانه برای تخلیه رنج"
+    },
+    {
+      "slug": "andrew-milton",
+      "name_en": "Andrew Milton",
+      "name_fa": "اندرو میلتون",
+      "mbti": "ESTJ",
+      "enneagram": "1w9 (so/sp)",
+      "vector": { "O": 2, "C": 9, "E": 6, "A": 2, "N": 5, "HH": 5 },
+      "tie_breakers": { "fi_over_ti": -0.6, "hostility_vs_anxiety": 0.65 },
+      "dark_triad_risk": "moderate",
+      "habit_focus": "تمرین همدلی با دیدگاه‌های متفاوت و مهار خودحق‌پنداری اخلاقی"
+    }
+  ]
+}
