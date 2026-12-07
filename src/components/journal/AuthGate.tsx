@@ -71,9 +71,9 @@ export function AuthGate({ sessionId, authError }: AuthGateProps) {
   return (
     <div className="space-y-6 py-4 text-center">
       <div className="space-y-2">
-        <p className="text-xs font-medium text-wax">دفترچه رستگاری ۲۱ روزه</p>
-        <h1 className="text-2xl font-bold text-ink">گشودن دفترچه شخصی</h1>
-        <p className="mx-auto max-w-md text-sm leading-7 text-ink-muted">
+        <span className="stamp text-xs">دفترچه ۲۱ روزه</span>
+        <h1 className="font-display text-4xl text-ink">گشودن دفترچه شخصی</h1>
+        <p className="mx-auto max-w-md text-sm font-medium leading-8 text-ink-muted">
           برای ذخیره دائمی پرونده شخصیت، فعال‌سازی میکروعادت‌ها و ثبت شاخص شرافت روزانه، بدون
           نیاز به رمز عبور با ایمیل وارد شو.
         </p>
@@ -82,14 +82,14 @@ export function AuthGate({ sessionId, authError }: AuthGateProps) {
       {errorMsg && (
         <div
           role="alert"
-          className="border border-wax/40 bg-wax/10 px-4 py-2.5 text-xs font-medium text-wax"
+          className="border-[1.5px] border-wax bg-wax/10 px-4 py-3 text-xs font-black text-wax"
         >
           {errorMsg}
         </div>
       )}
 
       {sent ? (
-        <div className="space-y-2 border border-ink-border bg-paper p-5">
+        <div className="space-y-2 border-[1.5px] border-ink bg-paper p-5 shadow-[-4px_4px_0_0_#141413]">
           <p className="text-sm font-bold text-ink">لینک ورود به ایمیل تو ارسال شد</p>
           <p className="text-xs leading-6 text-ink-muted">
             صندوق ورودی (و پوشه Spam) ایمیل <span className="font-mono text-ink">{email}</span> را
@@ -106,12 +106,12 @@ export function AuthGate({ sessionId, authError }: AuthGateProps) {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
             aria-label="آدرس ایمیل"
-            className="min-h-[48px] w-full border border-ink-border bg-paper px-4 py-2.5 text-left text-sm text-ink placeholder:text-ink-muted/60 focus:border-ink focus:outline-none"
+            className="min-h-[52px] w-full border-[1.5px] border-ink bg-paper px-4 py-2.5 text-left text-sm text-ink placeholder:text-ink-muted/60 focus:bg-paper-card focus:outline-none"
           />
           <button
             type="submit"
             disabled={isSending}
-            className="inline-flex min-h-[48px] w-full items-center justify-center border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink/90 disabled:opacity-60"
+            className="btn-ink w-full text-sm"
           >
             {isSending ? 'در حال ارسال لینک...' : 'ارسال لینک ورود جادویی (Magic Link)'}
           </button>
@@ -120,7 +120,7 @@ export function AuthGate({ sessionId, authError }: AuthGateProps) {
             <button
               type="button"
               onClick={handleGoogleLogin}
-              className="inline-flex min-h-[46px] w-full items-center justify-center border border-ink-border bg-paper-card px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+              className="btn-paper w-full text-sm"
             >
               ورود سریع با حساب گوگل
             </button>

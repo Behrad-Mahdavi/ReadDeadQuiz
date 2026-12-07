@@ -94,8 +94,8 @@ export function JournalDashboard({
   if (isLoading) {
     return (
       <div className="space-y-4 py-12 text-center">
-        <div className="mx-auto h-6 w-6 animate-pulse rounded-full border border-ink/40 bg-wax/30" />
-        <p className="text-sm text-ink-muted">در حال باز کردن دفترچه روزانه...</p>
+        <div className="mx-auto h-8 w-8 animate-pulse-dot rounded-full bg-wax" />
+        <p className="text-sm font-bold text-ink-muted">در حال باز کردن دفترچه روزانه...</p>
       </div>
     );
   }
@@ -109,7 +109,7 @@ export function JournalDashboard({
         <button
           type="button"
           onClick={() => loadDashboard().catch(() => undefined)}
-          className="border border-ink bg-ink px-5 py-2 text-xs font-medium text-paper"
+          className="btn-ink !min-h-[44px] text-xs"
         >
           تلاش مجدد
         </button>
@@ -120,10 +120,10 @@ export function JournalDashboard({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-border pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-5">
         <div>
-          <p className="text-xs text-ink-muted">دفترچه شخصی</p>
-          <h1 className="text-xl font-bold text-ink">مسیر رستگاری روزانه</h1>
+          <p className="eyebrow">دفترچه شخصی</p>
+          <h1 className="font-display mt-2 text-3xl sm:text-4xl">مسیر رستگاری روزانه</h1>
           {userEmail && (
             <p className="mt-0.5 font-mono text-[11px] text-ink-muted">{userEmail}</p>
           )}
@@ -132,7 +132,7 @@ export function JournalDashboard({
         <button
           type="button"
           onClick={handleSignOut}
-          className="inline-flex items-center gap-1.5 border border-ink-border bg-paper px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink hover:text-ink"
+          className="btn-paper !min-h-[40px] !px-3 !py-1.5 text-xs"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>خروج</span>
@@ -140,7 +140,7 @@ export function JournalDashboard({
       </div>
 
       {welcomeBanner && (
-        <div className="border border-ink/30 bg-ink/[0.04] px-4 py-3 text-xs font-medium text-ink">
+        <div className="border-[1.5px] border-ink bg-paper-deep px-4 py-3 text-sm font-black text-ink">
           {welcomeBanner}
         </div>
       )}

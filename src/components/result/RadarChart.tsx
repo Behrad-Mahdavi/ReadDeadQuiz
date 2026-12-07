@@ -1,3 +1,6 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import type { TraitVector } from '@/lib/psychometricEngine';
 import {
   computeRadarLabelPoints,
@@ -16,44 +19,35 @@ interface RadarChartProps {
 const CX = 190;
 const CY = 165;
 const MAX_R = 104;
-const LABEL_R = 128;
+const LABEL_R = 132;
 const RING_LEVELS = [2, 4, 6, 8, 10];
 
-export function RadarChart({
-  userVector,
-  characterVector,
-  characterNameFa,
-}: RadarChartProps) {
+export function RadarChart({ userVector, characterVector, characterNameFa }: RadarChartProps) {
   const userPoints = computeRadarPolygonPoints(userVector, CX, CY, MAX_R);
   const charPoints = computeRadarPolygonPoints(characterVector, CX, CY, MAX_R);
   const labelPoints = computeRadarLabelPoints(CX, CY, LABEL_R);
   const outerPoints = computeRadarRingPoints(10, CX, CY, MAX_R);
 
   return (
-    <div className="space-y-4">
-      <div className="mx-auto max-w-[380px]">
+    <div className="space-y-5">
+      <div className="mx-auto max-w-[420px]">
         <svg
           viewBox="0 0 380 330"
           className="h-auto w-full overflow-visible"
           role="img"
           aria-label={`نمودار راداری ۶ بعدی مقایسه تو با ${characterNameFa}`}
         >
-          {/* Concentric hexagonal rings */}
-          {RING_LEVELS.map((level) => {
-            const ring = computeRadarRingPoints(level, CX, CY, MAX_R);
-            return (
-              <polygon
-                key={level}
-                points={pointsToSvgString(ring)}
-                fill="none"
-                stroke="#D6CFC2"
-                strokeWidth={level === 10 ? 1.25 : 0.8}
-                strokeDasharray={level === 6 ? '3 3' : undefined}
-              />
-            );
-          })}
+          {RING_LEVELS.map((level) => (
+            <polygon
+              key={level}
+              points={pointsToSvgString(computeRadarRingPoints(level, CX, CY, MAX_R))}
+              fill={level === 10 ? 'rgba(236,229,212,0.35)' : 'none'}
+              stroke={level === 10 ? '#141413' : '#D6CFC2'}
+              strokeWidth={level === 10 ? 1.4 : 0.9}
+              strokeDasharray={level === 6 ? '3 3' : undefined}
+            />
+          ))}
 
-          {/* Radial axes */}
           {outerPoints.map((pt, idx) => (
             <line
               key={RADAR_TRAIT_ORDER[idx]}
@@ -66,37 +60,35 @@ export function RadarChart({
             />
           ))}
 
-          {/* Primary character polygon (dashed wax red) */}
-          <polygon
+          <motion.polygon
             points={pointsToSvgString(charPoints)}
-            fill="rgba(139, 38, 33, 0.08)"
+            fill="rgba(139, 38, 33, 0.09)"
             stroke="#8B2621"
-            strokeWidth="1.75"
-            strokeDasharray="5 4"
+            strokeWidth="2"
+            strokeDasharray="6 4"
+            initial={{ opacity: 0, scale: 0.5 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5, duration: 0.8, ease: 'easeOut' }}
+            style={{ transformOrigin: `${CX}px ${CY}px` }}
           />
 
-          {/* User polygon (solid black ink) */}
-          <polygon
+          <motion.polygon
             points={pointsToSvgString(userPoints)}
-            fill="rgba(20, 20, 19, 0.14)"
+            fill="rgba(20, 20, 19, 0.16)"
             stroke="#141413"
-            strokeWidth="2.2"
+            strokeWidth="2.6"
+            initial={{ opacity: 0, scale: 0.3 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: 'backOut' }}
+            style={{ transformOrigin: `${CX}px ${CY}px` }}
           />
 
-          {/* User vertices */}
           {userPoints.map((pt) => (
-            <circle
-              key={pt.key}
-              cx={pt.x}
-              cy={pt.y}
-              r="3.2"
-              fill="#141413"
-              stroke="#FAF7F0"
-              strokeWidth="1.2"
-            />
+            <circle key={pt.key} cx={pt.x} cy={pt.y} r="4" fill="#141413" stroke="#FAF7F0" strokeWidth="1.5" />
           ))}
 
-          {/* Persian axis labels */}
           {labelPoints.map((lbl) => (
             <text
               key={lbl.key}
@@ -104,7 +96,10 @@ export function RadarChart({
               y={lbl.y}
               textAnchor={lbl.textAnchor}
               dominantBaseline="central"
-              className="fill-ink text-[11px] font-semibold"
+              fontSize="12"
+              fontWeight="800"
+              fill="#141413"
+              style={{ fontFamily: 'var(--font-estedad)' }}
             >
               {lbl.labelFa}
             </text>
@@ -112,14 +107,13 @@ export function RadarChart({
         </svg>
       </div>
 
-      {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-ink-muted">
+      <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-ink-muted">
         <div className="flex items-center gap-2">
-          <span className="inline-block h-0.5 w-5 bg-ink" />
+          <span className="inline-block h-[3px] w-7 bg-ink" />
           <span>بردار تو</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-wax" />
+          <span className="inline-block w-7 border-t-[3px] border-dashed border-wax" />
           <span>الگوی {characterNameFa}</span>
         </div>
       </div>

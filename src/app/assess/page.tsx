@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { InkProgress } from '@/components/assessment/InkProgress';
 import { ScenarioCard } from '@/components/assessment/ScenarioCard';
+import { WaxSeal } from '@/components/ink/WaxSeal';
 import { FooterDisclaimer } from '@/components/layout/FooterDisclaimer';
+import { SiteHeader } from '@/components/layout/SiteHeader';
 import { InkDivider, PaperFrame } from '@/components/layout/PaperFrame';
 import type {
   AnswerAssessmentResponse,
@@ -208,66 +210,48 @@ export default function AssessPage() {
   }, [handleSelectOption, isSubmitting, view]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-10">
-      <div className="space-y-4">
-        <div className="flex items-center justify-between text-xs text-ink-muted">
-          <Link href="/" className="transition-colors hover:text-ink">
-            ← بازگشت به جلد دفترچه
-          </Link>
-          <span>دفترچه رستگاری</span>
-        </div>
-
+    <div className="min-h-screen">
+      <SiteHeader maxWidth="max-w-3xl" />
+      <main className="mx-auto flex max-w-3xl flex-col px-4 pb-10 sm:px-6">
         <PaperFrame>
           {view.kind === 'loading' && (
-            <div className="space-y-4 py-12 text-center">
-              <div className="mx-auto h-6 w-6 animate-pulse rounded-full border border-ink/40 bg-wax/30" />
-              <p className="text-sm text-ink-muted">در حال گشودن صفحات دفترچه...</p>
+            <div className="space-y-5 py-16 text-center">
+              <WaxSeal size={64} className="mx-auto animate-float" animate={false} />
+              <p className="text-sm font-bold text-ink-muted">در حال گشودن صفحات دفترچه...</p>
             </div>
           )}
 
           {view.kind === 'completing' && (
-            <div className="space-y-4 py-12 text-center">
-              <div className="mx-auto h-8 w-8 rounded-full border-2 border-wax bg-wax/15" />
-              <p className="text-base font-semibold text-ink">
-                در حال مهر و تدوین پرونده شخصیت تو...
-              </p>
-              <p className="text-xs text-ink-muted">
+            <div className="space-y-5 py-16 text-center">
+              <WaxSeal size={92} className="mx-auto" glyph="مهر" />
+              <p className="font-display text-2xl text-ink">در حال مهر و تدوین پرونده تو...</p>
+              <p className="text-xs font-bold text-ink-muted">
                 تطبیق بردار ۶ بعدی و استخراج سایه استرس در حال انجام است.
               </p>
             </div>
           )}
 
           {view.kind === 'error' && (
-            <div className="space-y-4 py-8 text-center">
-              <p className="text-sm font-medium text-wax">{view.message}</p>
-              <button
-                type="button"
-                onClick={bootstrapSession}
-                className="inline-flex min-h-[44px] items-center justify-center border border-ink bg-ink px-5 py-2 text-sm font-medium text-paper hover:bg-ink/90"
-              >
+            <div className="space-y-5 py-12 text-center">
+              <p className="text-base font-black text-wax">{view.message}</p>
+              <button type="button" onClick={bootstrapSession} className="btn-ink !min-h-[48px] text-sm">
                 تلاش مجدد
               </button>
             </div>
           )}
 
           {view.kind === 'completed_prompt' && (
-            <div className="space-y-5 py-4 text-center">
-              <p className="text-xs font-medium text-wax">پرونده تکمیل‌شده موجود است</p>
-              <h1 className="text-xl font-bold text-ink">
-                تو قبلاً این دفترچه را تکمیل کرده‌ای
-              </h1>
-              <p className="text-sm leading-7 text-ink-muted">
-                می‌توانی پرونده نتیجه قبلی‌ات را ببینی یا با یک نشست تازه، آزمون را از ابتدا
-                شروع کنی.
+            <div className="space-y-6 py-4 text-center">
+              <span className="stamp text-sm">پرونده تکمیل‌شده</span>
+              <h1 className="font-display text-3xl text-ink">تو قبلاً این دفترچه را تکمیل کرده‌ای</h1>
+              <p className="mx-auto max-w-md text-sm font-medium leading-8 text-ink-muted">
+                می‌توانی پرونده نتیجه قبلی‌ات را ببینی یا با یک نشست تازه، آزمون را از ابتدا شروع کنی.
               </p>
 
               <InkDivider />
 
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <Link
-                  href={`/result/${view.sessionId}`}
-                  className="inline-flex min-h-[48px] items-center justify-center border border-ink bg-ink px-6 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink/90"
-                >
+                <Link href={`/result/${view.sessionId}`} className="btn-ink !min-h-[52px] text-sm">
                   مشاهده پرونده نتیجه قبلی
                 </Link>
                 <button
@@ -276,12 +260,11 @@ export default function AssessPage() {
                     startNewAssessment(true).catch((err) =>
                       setView({
                         kind: 'error',
-                        message:
-                          err instanceof Error ? err.message : 'خطا در شروع آزمون جدید',
+                        message: err instanceof Error ? err.message : 'خطا در شروع آزمون جدید',
                       })
                     )
                   }
-                  className="inline-flex min-h-[48px] items-center justify-center border border-ink-border bg-paper px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+                  className="btn-paper text-sm"
                 >
                   شروع آزمون جدید از ابتدا
                 </button>
@@ -290,13 +273,13 @@ export default function AssessPage() {
           )}
 
           {view.kind === 'in_progress' && (
-            <div className="space-y-6">
+            <div className="space-y-9">
               <InkProgress currentStep={view.stepIndex} totalSteps={view.totalSteps} />
 
               {inlineError && (
                 <div
                   role="alert"
-                  className="border border-wax/40 bg-wax/10 px-4 py-2.5 text-xs font-medium text-wax"
+                  className="border-[1.5px] border-wax bg-wax/10 px-4 py-3 text-xs font-black text-wax"
                 >
                   {inlineError}
                 </div>
@@ -311,9 +294,9 @@ export default function AssessPage() {
             </div>
           )}
         </PaperFrame>
-      </div>
 
-      <FooterDisclaimer />
-    </main>
+        <FooterDisclaimer />
+      </main>
+    </div>
   );
 }

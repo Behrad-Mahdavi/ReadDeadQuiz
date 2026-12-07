@@ -143,15 +143,16 @@ export function DailyHabitList({
     <section className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-base font-bold text-ink">چک‌این ۶۰ ثانیه‌ای امروز</h2>
-          <p className="text-xs text-ink-muted">ثبت عادت (+۵) و یادداشت کوتاه (+۳)</p>
+          <p className="eyebrow">امروز</p>
+          <h2 className="font-display mt-2 text-2xl">چک‌این ۶۰ ثانیه‌ای</h2>
+          <p className="mt-1 text-xs font-bold text-ink-muted">ثبت عادت (+۵) و یادداشت کوتاه (+۳)</p>
         </div>
 
         {habits.length < 3 && (
           <button
             type="button"
             onClick={() => setShowAddForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 border border-ink-border bg-paper px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink"
+            className="btn-paper !min-h-[40px] !px-3 !py-1.5 text-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>عادت شخصی</span>
@@ -168,7 +169,7 @@ export function DailyHabitList({
       {showAddForm && (
         <form
           onSubmit={handleCreateHabit}
-          className="space-y-3 border border-ink-border bg-paper p-4"
+          className="space-y-3 border-[1.5px] border-ink bg-paper p-4"
         >
           <input
             type="text"
@@ -197,7 +198,7 @@ export function DailyHabitList({
             <button
               type="submit"
               disabled={busyId === 'create'}
-              className="border border-ink bg-ink px-4 py-1.5 text-xs font-semibold text-paper hover:bg-ink/90 disabled:opacity-60"
+              className="btn-ink !min-h-[40px] !px-4 !py-1.5 text-xs disabled:opacity-60"
             >
               افزودن به دفترچه
             </button>
@@ -206,7 +207,7 @@ export function DailyHabitList({
       )}
 
       {habits.length === 0 ? (
-        <div className="border border-ink-border bg-paper p-6 text-center text-xs leading-6 text-ink-muted">
+        <div className="border-[1.5px] border-dashed border-ink/40 bg-paper p-6 text-center text-sm font-medium leading-8 text-ink-muted">
           هنوز عادتی در دفترچه‌ات فعال نیست. می‌توانی آزمون را تکمیل کنی تا عادت‌های شخصیتت
           اضافه شوند، یا یک عادت شخصی بسازی.
         </div>
@@ -222,10 +223,10 @@ export function DailyHabitList({
               <div
                 key={habit.id}
                 className={cn(
-                  'border p-4 transition-colors',
+                  'border-[1.5px] p-4 transition-all',
                   isCompleted
-                    ? 'border-ink bg-ink/[0.04]'
-                    : 'border-ink-border bg-paper'
+                    ? 'border-ink bg-paper-deep shadow-[-4px_4px_0_0_#141413]'
+                    : 'border-ink/30 bg-paper-card'
                 )}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -238,10 +239,10 @@ export function DailyHabitList({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors',
+                        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-[1.5px] transition-colors',
                         isCompleted
                           ? 'border-ink bg-ink text-paper'
-                          : 'border-ink-border bg-paper-card'
+                          : 'border-ink bg-paper'
                       )}
                     >
                       {isCompleted && <Check className="h-3.5 w-3.5" />}
@@ -249,7 +250,7 @@ export function DailyHabitList({
                     <div className="space-y-1">
                       <p
                         className={cn(
-                          'text-sm font-medium leading-6',
+                          'text-[15px] font-bold leading-7',
                           isCompleted ? 'text-ink line-through decoration-ink/40' : 'text-ink'
                         )}
                       >
@@ -267,7 +268,7 @@ export function DailyHabitList({
                       onClick={() =>
                         setExpandedHabitId(isExpanded ? null : habit.id)
                       }
-                      className="border border-ink-border bg-paper-card px-2.5 py-1 text-[11px] text-ink-muted hover:border-ink hover:text-ink"
+                      className="border border-ink/40 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink-muted hover:border-ink hover:text-ink"
                     >
                       یادداشت
                     </button>
@@ -302,7 +303,7 @@ export function DailyHabitList({
                       type="button"
                       disabled={busyId === habit.id}
                       onClick={() => handleSaveNote(habit)}
-                      className="border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-paper hover:bg-ink/90"
+                      className="border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-paper hover:bg-ink/90"
                     >
                       ثبت
                     </button>

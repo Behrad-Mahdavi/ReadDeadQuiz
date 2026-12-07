@@ -1,5 +1,7 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import { toFa } from '@/lib/fa';
 import { cn } from '@/lib/utils';
 
 interface OptionButtonProps {
@@ -18,34 +20,36 @@ export function OptionButton({
   onSelect,
 }: OptionButtonProps) {
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onSelect}
       disabled={isSubmitting}
       aria-pressed={isSelected}
       aria-busy={isSelected && isSubmitting}
+      whileHover={isSubmitting ? undefined : { x: -4 }}
+      whileTap={isSubmitting ? undefined : { scale: 0.99 }}
       className={cn(
-        'group relative flex min-h-[52px] w-full items-start gap-3 border px-4 py-3.5 text-right transition-all duration-150',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
-        'disabled:cursor-not-allowed disabled:opacity-70',
+        'group relative flex min-h-[60px] w-full items-start gap-4 border-[1.5px] px-4 py-4 text-right transition-colors duration-150',
+        'disabled:cursor-not-allowed',
         isSelected
-          ? 'border-ink bg-ink/[0.06] text-ink shadow-[inset_0_0_0_1px_#141413]'
-          : 'border-ink-border bg-paper hover:border-ink/60 hover:bg-paper-card text-ink'
+          ? 'border-ink bg-ink text-paper shadow-[-4px_4px_0_0_#8B2621]'
+          : 'border-ink/25 bg-paper-card text-ink hover:border-ink hover:bg-paper-card hover:shadow-[-4px_4px_0_0_#141413]',
+        isSubmitting && !isSelected && 'opacity-50'
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border text-xs font-semibold transition-colors',
+          'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border-[1.5px] text-sm font-black transition-colors',
           isSelected
-            ? 'border-ink bg-ink text-paper'
-            : 'border-ink-border bg-paper-card text-ink-muted group-hover:border-ink/60 group-hover:text-ink'
+            ? 'border-paper bg-wax text-paper'
+            : 'border-ink bg-paper text-ink group-hover:bg-ink group-hover:text-paper'
         )}
       >
-        {index + 1}
+        {toFa(index + 1)}
       </span>
 
-      <span className="flex-1 text-sm leading-7 sm:text-[15px]">{label}</span>
-    </button>
+      <span className="flex-1 text-[15px] font-medium leading-8 sm:text-base">{label}</span>
+    </motion.button>
   );
 }

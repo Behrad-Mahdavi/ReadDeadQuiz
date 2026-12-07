@@ -21,19 +21,25 @@ const FORMAT_DIMENSIONS: Record<OgFormat, { width: number; height: number }> = {
 
 let cachedRegularFont: Buffer | null = null;
 let cachedBoldFont: Buffer | null = null;
+let cachedBlackFont: Buffer | null = null;
 
-function loadFonts(): { regular: Buffer; bold: Buffer } {
+function loadFonts(): { regular: Buffer; bold: Buffer; black: Buffer } {
   if (!cachedRegularFont) {
     cachedRegularFont = fs.readFileSync(
-      path.join(process.cwd(), 'src/assets/fonts/Vazirmatn-Regular.ttf')
+      path.join(process.cwd(), 'src/assets/fonts/Estedad-Regular.ttf')
     );
   }
   if (!cachedBoldFont) {
     cachedBoldFont = fs.readFileSync(
-      path.join(process.cwd(), 'src/assets/fonts/Vazirmatn-Bold.ttf')
+      path.join(process.cwd(), 'src/assets/fonts/Estedad-Bold.ttf')
     );
   }
-  return { regular: cachedRegularFont, bold: cachedBoldFont };
+  if (!cachedBlackFont) {
+    cachedBlackFont = fs.readFileSync(
+      path.join(process.cwd(), 'src/assets/fonts/Estedad-Black.ttf')
+    );
+  }
+  return { regular: cachedRegularFont, bold: cachedBoldFont, black: cachedBlackFont };
 }
 
 function getSiteHost(): string {
@@ -130,7 +136,7 @@ function OgRadarSvg({
               width: `${boxWidth}px`,
               fontSize,
               color: '#4A463F',
-              fontFamily: 'Vazirmatn',
+              fontFamily: 'Estedad',
             }}
           >
             {shapePersianForSatori(lbl.labelFa)}
@@ -146,7 +152,7 @@ export function renderResultOgImage(
   format: OgFormat
 ): ImageResponse {
   const { width, height } = FORMAT_DIMENSIONS[format];
-  const { regular, bold } = loadFonts();
+  const { regular, bold, black } = loadFonts();
   const siteHost = getSiteHost();
 
   const headerLabel = shapePersianForSatori('دفترچه رستگاری • پرونده شخصیت');
@@ -172,7 +178,7 @@ export function renderResultOgImage(
           justifyContent: 'space-between',
           backgroundColor: '#F5F1E8',
           color: '#141413',
-          fontFamily: 'Vazirmatn',
+          fontFamily: 'Estedad',
           padding: isLandscape ? '36px 48px' : '64px 56px',
         }}
       >
@@ -261,8 +267,8 @@ export function renderResultOgImage(
 
               <div
                 style={{
-                  fontSize: isLandscape ? 46 : 64,
-                  fontWeight: 700,
+                  fontSize: isLandscape ? 52 : 76,
+                  fontWeight: 900,
                   lineHeight: 1.2,
                   color: '#141413',
                 }}
@@ -343,15 +349,21 @@ export function renderResultOgImage(
       height,
       fonts: [
         {
-          name: 'Vazirmatn',
+          name: 'Estedad',
           data: regular,
           weight: 400,
           style: 'normal',
         },
         {
-          name: 'Vazirmatn',
+          name: 'Estedad',
           data: bold,
           weight: 700,
+          style: 'normal',
+        },
+        {
+          name: 'Estedad',
+          data: black,
+          weight: 900,
           style: 'normal',
         },
       ],

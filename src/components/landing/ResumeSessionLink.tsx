@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { SessionStatusResponse } from '@/types/assessment';
+import { toFa } from '@/lib/fa';
 
 export function ResumeSessionLink() {
   const [stepIndex, setStepIndex] = useState<number | null>(null);
@@ -35,10 +36,10 @@ export function ResumeSessionLink() {
   return (
     <Link
       href="/assess"
-      className="inline-flex items-center justify-center gap-2 border-b border-ink-muted/50 pb-0.5 text-sm font-medium text-ink-muted transition-colors hover:border-ink hover:text-ink"
+      className="inline-flex items-center gap-2 border-b-2 border-wax pb-0.5 text-sm font-black text-ink transition-colors hover:text-wax"
     >
       <span>ادامه آزمون ناتمام</span>
-      <span className="text-xs text-ink-muted/80">(گام {stepIndex} از ۱۸)</span>
+      <span className="text-xs font-bold text-ink-muted">(صفحه {toFa(stepIndex)} از ۱۸)</span>
     </Link>
   );
 }
